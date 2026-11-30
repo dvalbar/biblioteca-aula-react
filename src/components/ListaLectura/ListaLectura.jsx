@@ -8,6 +8,7 @@ export function ListaLectura({ lectura, onCambiar, onQuitar }) {
           >
             {item.titulo}
           </span>
+          <input type="text" placeholder="Nota" />
           <label>
             <input
               type="checkbox"

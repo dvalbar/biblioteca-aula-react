@@ -31,6 +31,18 @@ function App() {
     setLectura(lectura.filter((item) => item.id !== id));
   }
 
+  const porLeer = lectura.filter((item) => !item.leido).length;
+
+  let mensaje;
+
+  if (lectura.length === 0) {
+    mensaje = "Todavía no has añadido ningún libro";
+  } else if (porLeer === 0) {
+    mensaje = "¡Has terminado tu lista!";
+  } else {
+    mensaje = `Te quedan ${porLeer} ${porLeer === 1 ? "libro" : "libros"} por leer`;
+  }
+
   return (
     <main className="app">
       <h1>Biblioteca de aula</h1>
@@ -53,6 +65,7 @@ function App() {
           onQuitar={quitar}
         />
       </Caja>
+      <p>{mensaje}</p>
     </main>
   );
 }
