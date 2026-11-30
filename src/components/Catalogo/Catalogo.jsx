@@ -2,7 +2,7 @@
 
 import { TarjetaLibro } from "../TarjetaLibro/TarjetaLibro";
 
-export function Catalogo({ libros }) {
+export function Catalogo({ libros, onAnadir, lectura }) {
   // Retorno anticipado
   if (libros.length === 0) {
     return <p>No hay libros que coincidan.</p>;
@@ -19,7 +19,12 @@ export function Catalogo({ libros }) {
         //   disponible={libro.disponible}
         // />
 
-        <TarjetaLibro key={libro.id} {...libro} /> // Usando spread (...)
+        <TarjetaLibro
+          key={libro.id}
+          {...libro}
+          onAnadir={onAnadir}
+          yaEnLista={lectura.some((item) => item.id === libro.id)}
+        /> // Usando spread (...)
       ))}
     </section>
   );

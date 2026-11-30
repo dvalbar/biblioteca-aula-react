@@ -4,25 +4,32 @@
 // disponible.
 
 export function TarjetaLibro({
-  titulo = titulo.toUpperCase(),
+  id,
+  titulo,
   autor,
   paginas,
   disponible = true,
+  onAnadir,
+  yaEnLista,
 }) {
   const tituloMayus = titulo.toUpperCase();
 
   return (
-    <>
-      <div>
-        <h3>{tituloMayus}</h3>
-        <p>{autor}</p>
-        <p>{paginas} páginas</p>
-        <p style={{ color: disponible ? "green" : "gray" }}>
-          {disponible ? "Disponible" : "Prestado"}
-        </p>
-        {paginas < 200 && <span>Lectura corta</span>}
-      </div>
-      <br />
-    </>
+    <article className={`tarjeta ${!disponible ? "tarjeta-prestada" : ""}`}>
+      <h3>{tituloMayus}</h3>
+      <p className="autor">{autor}</p>
+      <p className="paginas">{paginas} páginas</p>
+      <p className={`estado ${disponible ? "estado-ok" : "estado-no"}`}>
+        {disponible ? "Disponible" : "Prestado"}
+      </p>
+      {paginas < 200 && <span className="etiqueta">Lectura corta</span>}
+      <button
+        className="btn"
+        disabled={!disponible || yaEnLista}
+        onClick={() => onAnadir(id, titulo)}
+      >
+        Añadir a mi lista
+      </button>
+    </article>
   );
 }

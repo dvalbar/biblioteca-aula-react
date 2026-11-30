@@ -1,5 +1,9 @@
-export function Buscador() {
+export function Buscador({ onBuscar }) {
   return (
-    <input type="text" name="" id="" />
+    <input
+      type="text"
+      placeholder="Buscar por título..."
+      onChange={(e) => onBuscar(e.target.value)}
+    />
   );
 }
