@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TarjetaLibro } from "./components/TarjetaLibro/TarjetaLibro";
 import { libros } from "./datos";
 import { Catalogo } from "./components/Catalogo/Catalogo";
 import { Caja } from "./components/Caja/Caja";
@@ -12,6 +13,7 @@ function App() {
   // más cercano de Buscador y Catalogo (hermanos).
   const [busqueda, setBusqueda] = useState("");
 
+  // Array con los libros filtrados según la busqueda
   // Dato derivado: se recalcula en cada render, no necesita estado.
   const librosFiltrados = libros.filter((libro) =>
     libro.titulo.toLowerCase().includes(busqueda.toLowerCase()),
@@ -57,7 +59,6 @@ function App() {
   return (
     <main className="app">
       <h1>Biblioteca de aula</h1>
-
       {/* Caja pinta su children (lo que va entre sus etiquetas) */}
       <Caja titulo="Catálogo">
         {/* Hijo -> padre: Buscador llama a setBusqueda al escribir */}
